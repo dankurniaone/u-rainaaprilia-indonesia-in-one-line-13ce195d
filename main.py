@@ -1,23 +1,32 @@
-"""Indonesia in One Line.
+#!/usr/bin/env python3
+"""Indonesia in One Line - make.fun entry.
 
-Writes one line promoting Indonesia to /output/entry.txt.
-Run: python3 main.py
+Writes one line (max 280 chars) promoting Indonesia to the world
+to $MAKEFUN_OUTPUT_DIR/entry.txt.
 """
 
 import os
 
 LINE = (
-    "At 4:47am on Mount Ijen, 200 miners haul 70 kilos of sulfur out of a "
-    "crater of blue fire, then pour you coffee at the summit for a dollar."
+    "In 1667, the world traded Manhattan for Run Island, a speck in the "
+    "Banda Sea, because its nutmeg was worth more than gold. Today the "
+    "nutmeg still grows wild, and you can have the whole beach to yourself."
 )
 
+MAX_CHARS = 280
 
-def main() -> None:
-    out_path = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(f"Wrote {len(LINE)} characters to {out_path}")
+
+def main():
+    line = LINE.strip()
+    # Gate: the entry must be 1-280 chars of UTF-8 text, not only whitespace.
+    assert 1 <= len(line) <= MAX_CHARS, f"line is {len(line)} chars"
+    assert line.strip(), "line must not be only whitespace"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line)
+    print(f"Wrote {len(line)} characters to {path}")
 
 
 if __name__ == "__main__":
